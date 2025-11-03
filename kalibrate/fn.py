@@ -63,7 +63,7 @@ def determine_final_freq(base, direction, modifier):
     if direction == "+":
         result = base + modifier
     elif direction == "-":
-        result = base - modifier
+        result = base + modifier
     return result
 
 
