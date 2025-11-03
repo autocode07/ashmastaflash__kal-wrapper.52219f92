@@ -76,11 +76,13 @@ def to_eng(num_in):
 
 def determine_scan_band(kal_out):
     """Return band for scan results."""
-    derived = extract_value_from_output(" Scanning for ", -3, kal_out)
-    if derived is None:
-        return "NotFound"
-    else:
-        return derived
+    band = None
+    for line in kal_out.splitlines():
+        line = line.decode("utf-8")
+        if "Scanning band" in line:
+            band = line.split()[-1]
+            break
+    return band
 
 
 def determine_device(kal_out):
