@@ -127,8 +127,7 @@ def extract_value_from_output(canary, split_offset, kal_out):
 
 def determine_avg_absolute_error(kal_out):
     """Return average absolute error from kal output."""
-    return extract_value_from_output("average absolute error: ",
-                                     -2, kal_out)
+    return extract_value_from_output("average absolute error", -1, kal_out)
 
 
 def determine_chan_detect_threshold(kal_out):
