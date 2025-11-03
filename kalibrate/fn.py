@@ -48,7 +48,7 @@ def herz_me(val):
     elif val.endswith("kHz"):
         stripped = val.replace("kHz", "")
         strip_fl = float(stripped)
-        result = strip_fl * 1000
+        result = strip_fl / 1000
     elif val.endswith("Hz"):
         stripped = val.replace("Hz", "")
         result = float(stripped)
