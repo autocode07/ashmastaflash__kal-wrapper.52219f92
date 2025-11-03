@@ -98,7 +98,15 @@ def determine_device(kal_out):
 
 def determine_scan_gain(kal_out):
     """Return gain from scan results."""
-    return(extract_value_from_output("Setting gain: ", 2, kal_out))
+    gain = ""
+    while gain == "":
+        for line in kal_out.splitlines():
+            line = line.decode("utf-8")
+            if "gain " in line:
+                gain = str(line.split()[-1])
+        if gain == "":
+            gain = None
+    return gain
 
 
 def determine_sample_rate(kal_out):
