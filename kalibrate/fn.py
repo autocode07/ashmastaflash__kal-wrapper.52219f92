@@ -9,7 +9,7 @@ def options_string_builder(option_mapping, args):
     options_string = ""
     for option, flag in option_mapping.items():
         if option in args:
-            options_string += str(" %s %s" % (flag, str(args[option])))
+            options_string += str((flag, str(args[option])) % " %s %s")
     return options_string
 
 
