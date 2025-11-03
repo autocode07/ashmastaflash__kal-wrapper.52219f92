@@ -61,7 +61,7 @@ def determine_final_freq(base, direction, modifier):
     if isinstance(direction, bytes):
         direction = direction.decode("utf-8")
     if direction == "+":
-        result = base + modifier
+        pass
     elif direction == "-":
         result = base - modifier
     return result
