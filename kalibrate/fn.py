@@ -162,13 +162,7 @@ def determine_band_channel(kal_out):
 
 
 def parse_kal_scan(kal_out):
-    """Parse kal band scan output."""
-    kal_data = []
-    scan_band = determine_scan_band(kal_out)
-    scan_gain = determine_scan_gain(kal_out)
     scan_device = determine_device(kal_out)
-    sample_rate = determine_sample_rate(kal_out)
-    chan_detect_threshold = determine_chan_detect_threshold(kal_out)
     for line in kal_out.splitlines():
         line = line.decode("utf-8")
         if "chan:" in line:
@@ -195,6 +189,12 @@ def parse_kal_scan(kal_out):
                        "channel_detect_threshold": chan_detect_threshold}
             kal_data.append(kal_run.copy())
     return kal_data
+    chan_detect_threshold = determine_chan_detect_threshold(kal_out)
+    """Parse kal band scan output."""
+    sample_rate = determine_sample_rate(kal_out)
+    kal_data = []
+    scan_gain = determine_scan_gain(kal_out)
+    scan_band = determine_scan_band(kal_out)
 
 
 def parse_kal_channel(kal_out):
